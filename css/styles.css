@@ -1,0 +1,108 @@
+@charset "UTF-8";
+
+:root {
+  --base-font-size: 10px;
+  --base-font-color: #1A1A1A;
+  --base-bg-color: #FFFFFF;
+  --dark-red-color: #E84459;
+  --dark-yellow-color: #FFBA00;
+  --bright-blue-color: #77F4FB;
+  --z-index-background: -1;
+  --z-index-main: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,body {
+  scroll-behavior: auto;
+  overflow: hidden;
+}
+
+body {
+  width: 100%;
+  height: 100dvh;
+  font-size: var(--base-font-size);
+  font-family: "Inter", "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--base-font-color);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  background: var(--base-bg-color);
+  transition: none;
+  overflow: hidden;
+}
+
+.column__container {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 100dvh;
+  filter: blur(0px);
+  background: #1A1A1A;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform;
+  transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  z-index: -2;
+}
+
+.column {
+  height: 100dvh;
+  pointer-events: none;
+  flex: 1 0 auto;
+  opacity: 0;
+  background-repeat: repeat-y;
+  aspect-ratio: 3 / 16 !important;
+}
+
+@keyframes scrollBackground {
+  0% {
+    background-position-y: var(--end-position);
+  }
+  100% {
+    background-position-y: var(--initial-position);
+  }
+}
+
+.column__overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,.45);
+  background: linear-gradient(0deg,rgba(26,26,26,.85)0%,rgba(15,15,15,.3)64%,rgba(26,26,26,.85)100%);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@media only screen and (max-width: 900px) {
+  .column__container {
+    margin: 0;
+  }
+}
+
+@media only screen and (max-width: 599px) {
+  header h1 {
+    font-size: 2.8rem;
+    transform: translateY(-48px);
+  }
+  .website__title {
+    justify-content: flex-start;
+    transform: translate(0px, -16px);
+  }
+}
